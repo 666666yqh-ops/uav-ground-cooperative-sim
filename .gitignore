@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ROS 2 / colcon 构建产物与运行日志
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+ros2_ws/logs/
+*.pid
+
+# 本地调试产物
+*.csv
+*.ulg
+*.log
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 官方赛题材料（未获得公开再分发授权时不纳入仓库）
+docs/官方赛题*.pdf

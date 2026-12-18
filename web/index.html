@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>陆空协同无人机系统 · 仿真地面站（2026 电赛 D 题）</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">D</div>
+      <div class="brand-text">
+        <h1>陆空协同无人机系统 · 仿真地面站</h1>
+        <p>2026 全国大学生电子设计竞赛赛区赛（TI 杯）D 题 · 多旋翼无人机 / 循线小车 / 无线地面站</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="chip" id="chipTask">任务一 · 抛投任务</span>
+      <span class="chip" id="chipPerception">感知: ideal</span>
+      <span class="chip" id="chipController">控制器: baseline</span>
+      <span class="chip status-chip" id="chipState">待命</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="card canvas-card">
+        <canvas id="arenaCanvas"></canvas>
+      </div>
+      <div class="card side-card">
+        <div class="card-title">高度剖面（侧视，单位 cm）
+          <span class="card-title-note" id="altNow">高度 0.0 cm</span>
+        </div>
+        <canvas id="sideCanvas"></canvas>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="card controls-card">
+        <div class="controls-row">
+          <button id="btnStart" class="btn primary">一键启动</button>
+          <button id="btnReset" class="btn">重开</button>
+          <button id="btnPause" class="btn" disabled>暂停</button>
+        </div>
+        <div class="controls-row">
+          <label class="field">
+            <span>任务</span>
+            <select id="selTask">
+              <option value="throw">任务一 · 抛投任务（60 分）</option>
+              <option value="land">任务二 · 动态起降任务（20 分）</option>
+            </select>
+          </label>
+          <div class="seg" id="speedSeg" title="仿真倍速">
+            <button data-speed="0.5">0.5×</button>
+            <button data-speed="1" class="on">1×</button>
+            <button data-speed="2">2×</button>
+            <button data-speed="4">4×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card status-card">
+        <div class="status-main">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">待命 · 等待小车一键启动</span>
+        </div>
+        <div class="status-sub">
+          <div class="timer"><span id="timerVal">0.00</span><small>s</small></div>
+          <div class="milestones" id="milestones"></div>
+        </div>
+      </div>
+
+      <div class="card score-card">
+        <div class="score-head">
+          <div>
+            <div class="label">实时得分</div>
+            <div class="score-total"><span id="scoreTotal">0</span><small id="scoreMax">/ 60</small></div>
+          </div>
+          <div class="score-bar"><div id="scoreBarFill"></div></div>
+        </div>
+        <div id="scoreItems" class="score-items"></div>
+        <div id="scoreNotes" class="score-notes"></div>
+      </div>
+
+      <div class="card telemetry-card">
+        <div class="card-title">遥测</div>
+        <div class="tele-grid">
+          <div class="tele-block">
+            <div class="tele-title drone-color">无人机</div>
+            <div class="tele-row"><span>位置 x, y</span><b id="tDroneXY">-</b></div>
+            <div class="tele-row"><span>高度 z</span><b id="tDroneZ">-</b></div>
+            <div class="tele-row"><span>速度 vx, vy, vz</span><b id="tDroneV">-</b></div>
+            <div class="tele-row"><span>状态</span><b id="tDroneState">-</b></div>
+          </div>
+          <div class="tele-block">
+            <div class="tele-title car-color">循线小车</div>
+            <div class="tele-row"><span>平台中心 x, y</span><b id="tCarXY">-</b></div>
+            <div class="tele-row"><span>线速度</span><b id="tCarV">-</b></div>
+            <div class="tele-row"><span>弧长进度</span><b id="tCarProg">-</b></div>
+            <div class="tele-row"><span>状态</span><b id="tCarState">-</b></div>
+          </div>
+          <div class="tele-block">
+            <div class="tele-title payload-color">抛投物资</div>
+            <div class="tele-row"><span>状态</span><b id="tPayState">-</b></div>
+            <div class="tele-row"><span>距平台中心</span><b id="tPayD">-</b></div>
+            <div class="tele-row"><span>相机视场半径</span><b id="tCam">-</b></div>
+            <div class="tele-row"><span>任务</span><b id="tTask">-</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card log-card">
+        <div class="card-title">事件日志</div>
+        <div id="logList" class="log-list"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

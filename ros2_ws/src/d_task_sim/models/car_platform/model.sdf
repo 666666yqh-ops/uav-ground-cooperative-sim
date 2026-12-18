@@ -1,0 +1,591 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="car_platform">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+    <link name="base_link">
+      <gravity>false</gravity>
+      <inertial>
+        <pose>0 0 0.15 0 0 0</pose>
+        <mass>6.0</mass>
+        <inertia><ixx>0.18</ixx><iyy>0.18</iyy><izz>0.30</izz></inertia>
+      </inertial>
+        <collision name="plate_collision">
+          <pose>0 0 0.19 0 0 0</pose>
+          <geometry><box><size>0.6 0.6 0.02</size></box></geometry>
+          <surface>
+            <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+            <contact><ode><kp>1e6</kp><kd>100</kd><max_vel>0.01</max_vel><min_depth>0.001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <collision name="body_collision">
+          <pose>0 0 0.105 0 0 0</pose>
+          <geometry><box><size>0.46 0.36 0.10</size></box></geometry>
+        </collision>
+        <visual name="plate">
+          <pose>0 0 0.19 0 0 0</pose>
+          <geometry><box><size>0.6 0.6 0.02</size></box></geometry>
+          <material>
+            <ambient>0.86 0.86 0.84 1</ambient>
+            <diffuse>0.86 0.86 0.84 1</diffuse>
+          </material>
+        </visual>
+        <visual name="body">
+          <pose>0 0 0.095 0 0 0</pose>
+          <geometry><box><size>0.46 0.36 0.13</size></box></geometry>
+          <material>
+            <ambient>0.18 0.2 0.24 1</ambient>
+            <diffuse>0.18 0.2 0.24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="wheel_0">
+          <pose>0.19 0.215 0.045 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.045</radius><length>0.035</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material>
+        </visual>
+        <visual name="wheel_1">
+          <pose>0.19 -0.215 0.045 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.045</radius><length>0.035</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material>
+        </visual>
+        <visual name="wheel_2">
+          <pose>-0.19 0.215 0.045 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.045</radius><length>0.035</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material>
+        </visual>
+        <visual name="wheel_3">
+          <pose>-0.19 -0.215 0.045 1.5708 0 0</pose>
+          <geometry><cylinder><radius>0.045</radius><length>0.035</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material>
+        </visual>
+        <visual name="plat_ring_outer_0">
+          <pose>0.25 0 0.2008 0 0 1.5708</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_1">
+          <pose>0.2462 0.04341 0.2008 0 0 1.74533</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_2">
+          <pose>0.23492 0.08551 0.2008 0 0 1.91986</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_3">
+          <pose>0.21651 0.125 0.2008 0 0 2.0944</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_4">
+          <pose>0.19151 0.1607 0.2008 0 0 2.26893</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_5">
+          <pose>0.1607 0.19151 0.2008 0 0 2.44346</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_6">
+          <pose>0.125 0.21651 0.2008 0 0 2.61799</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_7">
+          <pose>0.08551 0.23492 0.2008 0 0 2.79253</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_8">
+          <pose>0.04341 0.2462 0.2008 0 0 2.96706</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_9">
+          <pose>0 0.25 0.2008 0 0 3.14159</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_10">
+          <pose>-0.04341 0.2462 0.2008 0 0 3.31613</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_11">
+          <pose>-0.08551 0.23492 0.2008 0 0 3.49066</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_12">
+          <pose>-0.125 0.21651 0.2008 0 0 3.66519</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_13">
+          <pose>-0.1607 0.19151 0.2008 0 0 3.83972</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_14">
+          <pose>-0.19151 0.1607 0.2008 0 0 4.01426</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_15">
+          <pose>-0.21651 0.125 0.2008 0 0 4.18879</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_16">
+          <pose>-0.23492 0.08551 0.2008 0 0 4.36332</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_17">
+          <pose>-0.2462 0.04341 0.2008 0 0 4.53786</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_18">
+          <pose>-0.25 0 0.2008 0 0 4.71239</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_19">
+          <pose>-0.2462 -0.04341 0.2008 0 0 4.88692</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_20">
+          <pose>-0.23492 -0.08551 0.2008 0 0 5.06145</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_21">
+          <pose>-0.21651 -0.125 0.2008 0 0 5.23599</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_22">
+          <pose>-0.19151 -0.1607 0.2008 0 0 5.41052</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_23">
+          <pose>-0.1607 -0.19151 0.2008 0 0 5.58505</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_24">
+          <pose>-0.125 -0.21651 0.2008 0 0 5.75959</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_25">
+          <pose>-0.08551 -0.23492 0.2008 0 0 5.93412</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_26">
+          <pose>-0.04341 -0.2462 0.2008 0 0 6.10865</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_27">
+          <pose>-0 -0.25 0.2008 0 0 6.28319</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_28">
+          <pose>0.04341 -0.2462 0.2008 0 0 6.45772</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_29">
+          <pose>0.08551 -0.23492 0.2008 0 0 6.63225</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_30">
+          <pose>0.125 -0.21651 0.2008 0 0 6.80678</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_31">
+          <pose>0.1607 -0.19151 0.2008 0 0 6.98132</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_32">
+          <pose>0.19151 -0.1607 0.2008 0 0 7.15585</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_33">
+          <pose>0.21651 -0.125 0.2008 0 0 7.33038</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_34">
+          <pose>0.23492 -0.08551 0.2008 0 0 7.50492</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_outer_35">
+          <pose>0.2462 -0.04341 0.2008 0 0 7.67945</pose>
+          <geometry><box><size>0.04508 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_0">
+          <pose>0.15 0 0.2008 0 0 1.5708</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_1">
+          <pose>0.14624 0.03338 0.2008 0 0 1.7952</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_2">
+          <pose>0.13515 0.06508 0.2008 0 0 2.0196</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_3">
+          <pose>0.11727 0.09352 0.2008 0 0 2.24399</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_4">
+          <pose>0.09352 0.11727 0.2008 0 0 2.46839</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_5">
+          <pose>0.06508 0.13515 0.2008 0 0 2.69279</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_6">
+          <pose>0.03338 0.14624 0.2008 0 0 2.91719</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_7">
+          <pose>0 0.15 0.2008 0 0 3.14159</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_8">
+          <pose>-0.03338 0.14624 0.2008 0 0 3.36599</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_9">
+          <pose>-0.06508 0.13515 0.2008 0 0 3.59039</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_10">
+          <pose>-0.09352 0.11727 0.2008 0 0 3.81479</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_11">
+          <pose>-0.11727 0.09352 0.2008 0 0 4.03919</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_12">
+          <pose>-0.13515 0.06508 0.2008 0 0 4.26359</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_13">
+          <pose>-0.14624 0.03338 0.2008 0 0 4.48799</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_14">
+          <pose>-0.15 0 0.2008 0 0 4.71239</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_15">
+          <pose>-0.14624 -0.03338 0.2008 0 0 4.93679</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_16">
+          <pose>-0.13515 -0.06508 0.2008 0 0 5.16119</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_17">
+          <pose>-0.11727 -0.09352 0.2008 0 0 5.38559</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_18">
+          <pose>-0.09352 -0.11727 0.2008 0 0 5.60999</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_19">
+          <pose>-0.06508 -0.13515 0.2008 0 0 5.83439</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_20">
+          <pose>-0.03338 -0.14624 0.2008 0 0 6.05879</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_21">
+          <pose>-0 -0.15 0.2008 0 0 6.28319</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_22">
+          <pose>0.03338 -0.14624 0.2008 0 0 6.50758</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_23">
+          <pose>0.06508 -0.13515 0.2008 0 0 6.73198</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_24">
+          <pose>0.09352 -0.11727 0.2008 0 0 6.95638</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_25">
+          <pose>0.11727 -0.09352 0.2008 0 0 7.18078</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_26">
+          <pose>0.13515 -0.06508 0.2008 0 0 7.40518</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_ring_inner_27">
+          <pose>0.14624 -0.03338 0.2008 0 0 7.62958</pose>
+          <geometry><box><size>0.03509 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_cross_x">
+          <pose>0 0 0.2007 0 0 0</pose>
+          <geometry><box><size>0.5 0.02 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="plat_cross_y">
+          <pose>0 0 0.2007 0 0 0</pose>
+          <geometry><box><size>0.02 0.5 0.0012</size></box></geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+    </link>
+  </model>
+</sdf>
