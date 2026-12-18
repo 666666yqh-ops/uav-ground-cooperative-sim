@@ -157,6 +157,14 @@ ROS 2/Gazebo 节点同样支持（`CONTROLLER=myteam bash src/d_task_sim/scripts
 - 10 次抛投 2b 落点偏差：1.90–9.25cm（均值 5.17、中位数 5.02、标准差 1.80），10/10 命中内圈 Ø30（≤15cm，最小余量 5.75cm）。
 - `CONTROLLER=baseline` 接入验证：`/api/state` 的 `sim.controller=baseline`、`controllerSpec=baseline`、`carSpeedCmd` 全程 13.0cm/s，外部指令驱动 PX4 并成功释放（`payload_d=3.56cm`）；因离线参考解未补偿 PX4 速度环滞后，得分 39/60（1c/2a/4 失分），完整实现与实测见 `docs/ros2_gazebo_integration.md` 8.5。
 
+**运行截图（ROS 2 + Gazebo SITL 实拍）**：`run_sim.sh` 实际运行时的画面（Gazebo Classic 3D 视图、`rqt_image_view` 下视相机 `/d_iris/down_camera/image_raw`、网页地面站 `127.0.0.1:8766`，`PERCEPTION=camera`、`CONTROLLER=px4_offboard`）。点击图片可查看原图。
+
+| 任务一 · 抛投任务：地面站 60/60 完成 | 任务二 · 动态起降：飞行中（126.4 cm） |
+|:---:|:---:|
+| [![任务一地面站 60/60 完成](docs/images/ground_station_task1_complete_60.png)](docs/images/ground_station_task1_complete_60.png) | [![任务二飞行中 126.4 cm](docs/images/ros2_task2_flight_126cm.png)](docs/images/ros2_task2_flight_126cm.png) |
+| 任务二 · 动态起降：飞行中（149.3 cm） | 任务二 · 动态起降：降落（0.0 cm） |
+| [![任务二飞行中 149.3 cm](docs/images/ros2_task2_flight_149cm.png)](docs/images/ros2_task2_flight_149cm.png) | [![任务二降落 0.0 cm](docs/images/ros2_task2_landed_0cm.png)](docs/images/ros2_task2_landed_0cm.png) |
+
 ## 7. 目录结构
 
 ```
@@ -177,6 +185,7 @@ controllers/
   example_team.py          自定义控制器骨架示例
 web/                       index.html / app.js / style.css（Canvas 地面站）
 docs/
+  images/                   README 运行截图（Gazebo 3D / rqt 下视相机 / 网页地面站）
   rules.md                 官方规则摘要 + 场地坐标 + 仿真评分拆分 + 与真实差异
   ros2_gazebo_integration.md  PX4 SITL + Gazebo Classic + ROS 2 集成说明（构建、运行、实测结果与限制）
 tests/                     test_geometry / test_world / test_tasks（unittest，28 项）
