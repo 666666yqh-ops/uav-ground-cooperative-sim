@@ -159,11 +159,11 @@ ROS 2/Gazebo 节点同样支持（`CONTROLLER=myteam bash src/d_task_sim/scripts
 
 **运行截图（ROS 2 + Gazebo SITL 实拍）**：`run_sim.sh` 实际运行时的画面（Gazebo Classic 3D 视图、`rqt_image_view` 下视相机 `/d_iris/down_camera/image_raw`、网页地面站 `127.0.0.1:8766`，`PERCEPTION=camera`、`CONTROLLER=px4_offboard`）。点击图片可查看原图。
 
-| 任务一 · 抛投任务：地面站 60/60 完成 | 任务二 · 动态起降：飞行中（126.4 cm） |
+| 任务一 · 抛投任务：地面站 60/60 完成 | 任务二 · 动态起降：飞行中（高度 126.4 cm） |
 |:---:|:---:|
-| [![任务一地面站 60/60 完成](docs/images/ground_station_task1_complete_60.png)](docs/images/ground_station_task1_complete_60.png) | [![任务二飞行中 126.4 cm](docs/images/ros2_task2_flight_126cm.png)](docs/images/ros2_task2_flight_126cm.png) |
-| 任务二 · 动态起降：飞行中（149.3 cm） | 任务二 · 动态起降：降落（0.0 cm） |
-| [![任务二飞行中 149.3 cm](docs/images/ros2_task2_flight_149cm.png)](docs/images/ros2_task2_flight_149cm.png) | [![任务二降落 0.0 cm](docs/images/ros2_task2_landed_0cm.png)](docs/images/ros2_task2_landed_0cm.png) |
+| [![任务一地面站 60/60 完成](docs/images/ground_station_task1_complete_60.png)](docs/images/ground_station_task1_complete_60.png) | [![任务二动态起降飞行中 126.4 cm](docs/images/ros2_task2_flight_126cm.png)](docs/images/ros2_task2_flight_126cm.png) |
+| 任务一 · 抛投任务：物资落到小车平台（落点偏差 5.0 cm），无人机返航至 H 上方（高度 149.9 cm） | 任务一 · 抛投任务：无人机降落 H（高度 0.0 cm），物资停在平台（偏差 5.0 cm） |
+| [![任务一物资落平台偏差 5.0 cm、无人机高度 149.9 cm](docs/images/ros2_task1_payload_5cm.png)](docs/images/ros2_task1_payload_5cm.png) | [![任务一无人机降落 H、高度 0.0 cm](docs/images/ros2_task1_landed_0cm.png)](docs/images/ros2_task1_landed_0cm.png) |
 
 ## 7. 目录结构
 
